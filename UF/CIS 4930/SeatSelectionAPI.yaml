@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: Seat Selection API
+  version: 1.0.0
+  description: Provides functionality to display and reserve available seating for a selected movie. User selects seating, and can confirm or cancel reservation.
+
+paths:
+  /seats:
+    get:
+      summary: Returns a list of available seats for a selected movie showtime.
+      parameters:
+      - in: query
+        name: showtime_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: A list of available seats returned.
+      responses:
+        "404":
+          description: Movie showtime not found.
+
+  /seats/{seat_id}/reserve:
+    post:
+      summary: Reserves a seat for a selected movie showtime.
+      requestBody:
+        description: Seat reservation data.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                showtimeId: 
+                  type: string
+                seatId: 
+                  type: string
+              required:
+                - showtimeId
+                - seatId
+      responses:
+        "200":
+          description: Seat reserved successfully.
+      responses:
+        "404":
+          description: Seat unavailable.
+
+  /seats/{seat_id}/cancel:
+    delete:
+      summary: Cancels a reserved seat for a selected movie showtime.
+      parameters:
+      - in: path
+        name: seat_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Seat reservation canceled successfully.
+      responses:
+        "400":
+          description: Seat resvervation was finalized and cannot be cancled
+      responses:
+        "404":
+          description: Seat resvervation not found.
